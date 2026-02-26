@@ -1,0 +1,182 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001c79a8367f0 .scope module, "tb" "tb" 2 1;
+ .timescale 0 0;
+v000001c79a833980_0 .net "R0", 7 0, L_000001c79a839c00;  1 drivers
+v000001c79a833700_0 .net "R1", 7 0, L_000001c79a839880;  1 drivers
+v000001c79a833fc0_0 .net "R2", 7 0, L_000001c79a839810;  1 drivers
+v000001c79a833840_0 .net "R3", 7 0, L_000001c79a8398f0;  1 drivers
+v000001c79a8342e0_0 .var "clk", 0 0;
+v000001c79a833520_0 .var "reset", 0 0;
+S_000001c79a836980 .scope module, "DUT" "risc_reg_cpu" 2 8, 3 1 0, S_000001c79a8367f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "reset";
+    .port_info 2 /OUTPUT 8 "R0";
+    .port_info 3 /OUTPUT 8 "R1";
+    .port_info 4 /OUTPUT 8 "R2";
+    .port_info 5 /OUTPUT 8 "R3";
+P_000001c79a8f6ad0 .param/l "ADD" 0 3 21, C4<00>;
+P_000001c79a8f6b08 .param/l "SUB" 0 3 22, C4<01>;
+v000001c79a833430_0 .array/port v000001c79a833430, 0;
+L_000001c79a839c00 .functor BUFZ 8, v000001c79a833430_0, C4<00000000>, C4<00000000>, C4<00000000>;
+v000001c79a833430_1 .array/port v000001c79a833430, 1;
+L_000001c79a839880 .functor BUFZ 8, v000001c79a833430_1, C4<00000000>, C4<00000000>, C4<00000000>;
+v000001c79a833430_2 .array/port v000001c79a833430, 2;
+L_000001c79a839810 .functor BUFZ 8, v000001c79a833430_2, C4<00000000>, C4<00000000>, C4<00000000>;
+v000001c79a833430_3 .array/port v000001c79a833430, 3;
+L_000001c79a8398f0 .functor BUFZ 8, v000001c79a833430_3, C4<00000000>, C4<00000000>, C4<00000000>;
+v000001c79a8299a0_0 .var "IR", 7 0;
+v000001c79a8f67e0_0 .var "PC", 3 0;
+v000001c79a832f30_0 .net "R0", 7 0, L_000001c79a839c00;  alias, 1 drivers
+v000001c79a832fd0_0 .net "R1", 7 0, L_000001c79a839880;  alias, 1 drivers
+v000001c79a833070_0 .net "R2", 7 0, L_000001c79a839810;  alias, 1 drivers
+v000001c79a833110_0 .net "R3", 7 0, L_000001c79a8398f0;  alias, 1 drivers
+v000001c79a8331b0_0 .net "clk", 0 0, v000001c79a8342e0_0;  1 drivers
+v000001c79a833250_0 .net "opcode", 1 0, L_000001c79a834380;  1 drivers
+v000001c79a8332f0 .array "program", 15 0, 7 0;
+v000001c79a833390_0 .net "rd", 1 0, L_000001c79a834100;  1 drivers
+v000001c79a833430 .array "reg_file", 3 0, 7 0;
+v000001c79a8341a0_0 .net "reset", 0 0, v000001c79a833520_0;  1 drivers
+v000001c79a833e80_0 .net "rs1", 1 0, L_000001c79a8338e0;  1 drivers
+v000001c79a8337a0_0 .net "rs2", 1 0, L_000001c79a833d40;  1 drivers
+E_000001c79a8faab0 .event posedge, v000001c79a8341a0_0, v000001c79a8331b0_0;
+L_000001c79a834100 .part v000001c79a8299a0_0, 6, 2;
+L_000001c79a8338e0 .part v000001c79a8299a0_0, 4, 2;
+L_000001c79a833d40 .part v000001c79a8299a0_0, 2, 2;
+L_000001c79a834380 .part v000001c79a8299a0_0, 0, 2;
+    .scope S_000001c79a836980;
+T_0 ;
+    %pushi/vec4 68, 0, 8;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4a v000001c79a8332f0, 4, 0;
+    %pushi/vec4 145, 0, 8;
+    %ix/load 4, 1, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4a v000001c79a8332f0, 4, 0;
+    %pushi/vec4 5, 0, 8;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4a v000001c79a833430, 4, 0;
+    %pushi/vec4 3, 0, 8;
+    %ix/load 4, 1, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4a v000001c79a833430, 4, 0;
+    %pushi/vec4 0, 0, 8;
+    %ix/load 4, 2, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4a v000001c79a833430, 4, 0;
+    %pushi/vec4 0, 0, 8;
+    %ix/load 4, 3, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4a v000001c79a833430, 4, 0;
+    %end;
+    .thread T_0;
+    .scope S_000001c79a836980;
+T_1 ;
+    %wait E_000001c79a8faab0;
+    %load/vec4 v000001c79a8341a0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %pushi/vec4 0, 0, 4;
+    %assign/vec4 v000001c79a8f67e0_0, 0;
+    %jmp T_1.1;
+T_1.0 ;
+    %load/vec4 v000001c79a8f67e0_0;
+    %pad/u 6;
+    %ix/vec4 4;
+    %load/vec4a v000001c79a8332f0, 4;
+    %assign/vec4 v000001c79a8299a0_0, 0;
+    %load/vec4 v000001c79a8f67e0_0;
+    %addi 1, 0, 4;
+    %assign/vec4 v000001c79a8f67e0_0, 0;
+    %load/vec4 v000001c79a833250_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_1.2, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_1.3, 6;
+    %jmp T_1.4;
+T_1.2 ;
+    %load/vec4 v000001c79a833e80_0;
+    %pad/u 4;
+    %ix/vec4 4;
+    %load/vec4a v000001c79a833430, 4;
+    %load/vec4 v000001c79a8337a0_0;
+    %pad/u 4;
+    %ix/vec4 4;
+    %load/vec4a v000001c79a833430, 4;
+    %add;
+    %load/vec4 v000001c79a833390_0;
+    %pad/u 4;
+    %ix/vec4 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v000001c79a833430, 0, 4;
+    %jmp T_1.4;
+T_1.3 ;
+    %load/vec4 v000001c79a833e80_0;
+    %pad/u 4;
+    %ix/vec4 4;
+    %load/vec4a v000001c79a833430, 4;
+    %load/vec4 v000001c79a8337a0_0;
+    %pad/u 4;
+    %ix/vec4 4;
+    %load/vec4a v000001c79a833430, 4;
+    %sub;
+    %load/vec4 v000001c79a833390_0;
+    %pad/u 4;
+    %ix/vec4 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v000001c79a833430, 0, 4;
+    %jmp T_1.4;
+T_1.4 ;
+    %pop/vec4 1;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_000001c79a8367f0;
+T_2 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001c79a8342e0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001c79a833520_0, 0, 1;
+    %end;
+    .thread T_2;
+    .scope S_000001c79a8367f0;
+T_3 ;
+    %delay 5, 0;
+    %load/vec4 v000001c79a8342e0_0;
+    %inv;
+    %store/vec4 v000001c79a8342e0_0, 0, 1;
+    %jmp T_3;
+    .thread T_3;
+    .scope S_000001c79a8367f0;
+T_4 ;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001c79a833520_0, 0, 1;
+    %delay 100, 0;
+    %vpi_call 2 24 "$display", "R0 = %d", v000001c79a833980_0 {0 0 0};
+    %vpi_call 2 25 "$display", "R1 = %d", v000001c79a833700_0 {0 0 0};
+    %vpi_call 2 26 "$display", "R2 = %d", v000001c79a833fc0_0 {0 0 0};
+    %vpi_call 2 27 "$display", "R3 = %d", v000001c79a833840_0 {0 0 0};
+    %vpi_call 2 29 "$finish" {0 0 0};
+    %end;
+    .thread T_4;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb.v";
+    "risc_reg_cpu.v";
